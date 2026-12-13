@@ -1,6 +1,6 @@
 # STAY — Build Prompt (calibrated version)
 
-Use this prompt with any AI builder or hand it to a developer. Attach `video/stay-web-810x1440.mp4` (or your original master) and the `stills/` folder. It is your original brief, updated with everything verified while building the working version: real video timestamps, the dial logic, layout rules and the typography system.
+Use this prompt with any AI builder or hand it to a developer. Attach `./stay-web-810x1440.mp4` (or your original master) and the relevant JPG stills from the repository root, including `./12-00-midday.jpg`. It is your original brief, updated with everything verified while building the working version: real video timestamps, the dial logic, layout rules and the typography system.
 
 ---
 
@@ -56,7 +56,7 @@ The supplied video is 17.77s, 30fps, portrait 9:16.
 | 06:00 Sunrise | 12.50 | |
 | 09:00 Morning | 13.15 | |
 
-Read clockwise from 12:00 on a 24-hour dial, the footage plays forwards. The only gap is **09:00 → 12:00**, which the footage never shows. Bridge it by holding the video on 13.15s and crossfading a still of the 10.55s frame (`stills/time-of-day/12-00-midday.jpg`) over it between roughly 30% and 72% of that span. When the dial leaves the gap, keep the still visible until the video's `seeked` event fires, so there's no flash.
+Read clockwise from 12:00 on a 24-hour dial, the footage plays forwards. The only gap is **09:00 → 12:00**, which the footage never shows. Bridge it by holding the video on 13.15s and crossfading a still of the 10.55s frame (`./12-00-midday.jpg`) over it between roughly 30% and 72% of that span. When the dial leaves the gap, keep the still visible until the video's `seeked` event fires, so there's no flash.
 
 **Encoding:** re-encode to H.264 (HEVC doesn't play in most browsers), with a keyframe on every frame between 10.2 and 13.6s and every 6 frames elsewhere, so scrubbing is smooth on mobile Safari:
 
@@ -138,13 +138,10 @@ React + TypeScript + Vite + Tailwind CSS + Framer Motion + Lucide.
 
 ## What's in this pack
 
-| Folder | Contents |
+| At the repository root | Contents |
 | --- | --- |
-| `video/` | `stay-web-810x1440.mp4`: the web-ready H.264 encode used by the app (10 MB, scrub-optimized) |
-| `stills/time-of-day/` | Full-resolution 1080×1920 frames for all 7 dial presets, taken at the calibrated timestamps |
-| `stills/key-moments/` | Full-resolution frames: sea opening, miniature villa, villa opening, Room 304 glow, interior, balcony, leaving |
-| `brand/` | STAY wordmark (SVG + 2400×1260 PNG, usable as a social or OG image), 1024 px app icon, favicon, `design-tokens.json` |
-| `screenshots/` | Final UI: 15 mobile (iPhone 14 size, @2x) and 8 desktop (1440×900), for a case study, Behance or Instagram |
-| `original-brief.txt` | Your original brief, unchanged |
+| `./stay-web-810x1440.mp4` | The web-ready H.264 video used by the app (10 MB, scrub-optimized) |
+| JPG stills | Seven time-of-day frames and seven key-moment frames, including `./12-00-midday.jpg` |
+| PNG screenshots | 15 mobile UI reference screens |
 
 All hotel information is fictional demonstration data. The stills come from your supplied video.
